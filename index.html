@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#271214" />
+    <script>
+      // Works without the game's own script, which may be the thing that is missing. A late start still wins.
+      window.__bootFailed = function () {
+        var boot = document.getElementById("boot");
+        if (boot) boot.classList.add("failed");
+        else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", window.__bootFailed, { once: true });
+      };
+      addEventListener("error", function (e) {
+        if (e.target && e.target.tagName === "SCRIPT") window.__bootFailed();
+      }, true);
+      setTimeout(window.__bootFailed, 45000);
+    </script>
+    <title>Gin Rummy</title>
+    <meta name="description" content="Play Gin Rummy in your browser. Pick an Easy, Medium or Hard bot and win two hands to win the match." />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Gin Rummy" />
+    <meta property="og:description" content="Play Gin Rummy in your browser. Pick an Easy, Medium or Hard bot and win two hands to win the match." />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/gin-suits.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Poppins"; font-weight: 500; src: url("./fonts/poppins-latin-500-normal.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Poppins"; font-weight: 600; src: url("./fonts/poppins-latin-600-normal.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Poppins"; font-weight: 700; src: url("./fonts/poppins-latin-700-normal.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Lilita One"; font-weight: 400; src: url("./fonts/lilita-one-latin-400-normal.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Gin Suits"; font-weight: 400 700; src: url("./fonts/gin-suits.woff2") format("woff2"); font-display: block; }
+      :root { --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); }
+      html, body { margin: 0; height: 100%; background: #271214; overflow: hidden; overscroll-behavior: none; }
+      body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      #game { position: absolute; inset: 0; }
+      #game canvas { display: block; touch-action: none; outline: none; }
+      #safe { position: absolute; visibility: hidden; padding-top: var(--st); padding-bottom: var(--sb); }
+      #boot { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 24px; box-sizing: border-box; text-align: center; background: #271214; color: #f6e3a6; font: 600 16px/1.4 system-ui, sans-serif; transition: opacity 0.2s; }
+      #boot.done { opacity: 0; pointer-events: none; }
+      #boot b { color: #f2c64e; font-size: min(46px, 12vw); font-weight: 900; line-height: 1; letter-spacing: 1px; text-shadow: 0 3px 0 #7a4a10; }
+      #boot i { width: 150px; height: 6px; border-radius: 3px; background: #f2c64e; animation: pulse 1.2s ease-in-out infinite alternate; }
+      @keyframes pulse { from { opacity: 0.25; transform: scaleX(0.35); } to { opacity: 1; transform: scaleX(1); } }
+      #boot p, #boot button { display: none; margin: 0; }
+      #boot.failed i { display: none; }
+      #boot.failed p, #boot.failed button { display: block; }
+      #boot button { min-width: 180px; height: 54px; border: 0; border-radius: 27px; background: #f2c64e; color: #3a1d0c; font: 800 18px system-ui, sans-serif; }
+      #live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CatZ22hQ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/browserAll-D6qRBKRT.js">
+    <link rel="modulepreload" crossorigin href="./assets/webworkerAll-D3HQXrfh.js">
+    <link rel="modulepreload" crossorigin href="./assets/Filter-Dv0j5JT9.js">
+    <link rel="modulepreload" crossorigin href="./assets/WebGLRenderer-B8FjePCw.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTexelRangeRects-DrL95ONv.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderTargetSystem-rA9MLJKH.js">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="boot" role="status">
+      <b>GIN RUMMY</b>
+      <i></i>
+      <p>The game couldn't start. Check your connection and try again.</p>
+      <button type="button" onclick="location.reload()">RELOAD</button>
+    </div>
+    <div id="safe"></div>
+    <div id="live" aria-live="polite"></div>
+  </body>
+</html>
